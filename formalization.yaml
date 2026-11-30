@@ -140,8 +140,13 @@ review:
     A complete kernel check of this statement on Lean 4.34.1 / Mathlib
     d13f23b, with only the three standard axioms, was obtained on
     2026-11-28. The Lean 4.35.0 / Mathlib v4.35.0 port and Palomar
-    Comparator run are in progress and have not yet been recorded as
-    passed. review.status will be updated after that check.
+    Comparator run against the public openai_math git dependency both
+    accepted the proof: the NanoDa kernel and the Lean default kernel
+    accepted the solution at 7:21 AM CT on 2026-11-30, at commit
+    17d788186d5b69b9d4a45d5bc076a0fd8614f073. Commit
+    c1ed7beae815285fdccb2029c15cf6ce2439a4a8 only removed a leftover
+    non-module helper script and did not change the proof.
+    review.status remains unchecked pending editorial review.
 
 alignment:
   namespace: "Erdos142"
@@ -153,8 +158,12 @@ alignment:
       note: >-
         The Challenge declaration is the catalogue statement, with sorry.
         The Solution declaration is the same type, proved via the OpenAI
-        bound and the bridge. Status as a Palomar-checked proof is pending
-        the 4.35 Comparator run.
+        bound and the bridge. This is the lower variant, not an asymptotic
+        formula for r_k(N). The Lean 4.35 Palomar Comparator run against
+        the public dependency accepted the proof (NanoDa and Lean default
+        kernels) at 7:21 AM CT on 2026-11-30 at commit
+        17d788186d5b69b9d4a45d5bc076a0fd8614f073; c1ed7beae815285fdccb2029c15cf6ce2439a4a8
+        only removed a non-module helper script.
     - source: "OpenAI, Quasipolynomial Bounds for Arithmetic Progressions, manuscriptQuantitativeDensityTheorem"
       lean: "OAI.Erdos3.manuscriptQuantitativeDensityTheorem"
       module: "OAI.Combinatorics.Progressions.Results.Conclusions"

@@ -38,6 +38,14 @@ and it should not be described as having “solved” problem 142.
 AI tools assisted with packaging and the Lean 4.35 port. They are not
 authors or maintainers.
 
+## Why this snapshot exists
+
+AI-generated solutions are appearing fast and are scattered across many
+places; we are porting them and organizing them in a reputable registry.
+We are not claiming credit for the result, and full credit goes to the
+original authors (the proof is from openai/math; Thiago Campos ported it to
+Lean 4.35 and Mathlib).
+
 ## Layout
 
 Palomar-style files (this directory):

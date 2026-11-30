@@ -1,7 +1,7 @@
-# Erdős problem 142, lower variant (local Palomar snapshot)
+# Erdős problem 142, lower variant (Palomar snapshot)
 
-**Status:** local work only. This directory has not been pushed to GitHub
-and has not been submitted or registered on Palomar.
+**Status:** public snapshot prepared for Palomar. Not yet submitted or
+registered on Palomar.
 
 **Author and responsible maintainer:** Thiago Campos  
 **ORCID:** https://orcid.org/0009-0002-7393-953X
@@ -52,14 +52,10 @@ Palomar-style files (this directory):
   Palomar compared declaration)
 
 The OpenAI Progressions tree is a separate Lake **git** dependency
-(`openai_math`, a slim Mathlib-only package; see `lakefile.toml`). For now
-its URL is a LOCAL `file:///workspace/left-to-solve/oaimath-progressions-4.35`
-repository pinned to commit `5383909b55549024c663467269cafb7e1514bc20`.
-**Before any Palomar submission this URL must be changed to the public
-GitHub URL** (proposed: `https://github.com/mucoucah/oaimath-progressions-slim`)
-once Thiago approves creating that repository, followed by
-`lake update openai_math` and a fresh `lake comparator` run. It is
-kept separate rather than vendored so that OpenAI's work stays clearly
+(`openai_math`, a slim Mathlib-only package; see `lakefile.toml`), public at
+[mucoucah/oaimath-progressions-slim](https://github.com/mucoucah/oaimath-progressions-slim)
+and pinned to commit `5383909b55549024c663467269cafb7e1514bc20`.
+It is kept separate rather than vendored so that OpenAI's work stays clearly
 attributed and isolated from our bridge. Its files already carry `module`
 headers and are all well under 10,000 lines.
 
@@ -72,19 +68,14 @@ headers and are all well under 10,000 lines.
 A complete kernel check already exists on Lean 4.34.1 / Mathlib
 `d13f23b`. This snapshot is the 4.35 port of that work.
 
-## Planned public repository
+## Repositories
 
-The intended public home, when Thiago explicitly approves creating and
-pushing it, is a **new dedicated repository under `mucoucah`**, not a
-push to the `open-math-agents` contest fork. The contest fork is the
-wrong Palomar target: it is pinned for the 4.33.1 contest checker, it
-contains many unrelated files, and Palomar requires `module` headers and
-a 10,000-line cap on every Lean file in the submitted snapshot.
+- This snapshot: [mucoucah/erdos142-lower-palomar](https://github.com/mucoucah/erdos142-lower-palomar)
+- Dependency: [mucoucah/oaimath-progressions-slim](https://github.com/mucoucah/oaimath-progressions-slim)
 
-A public GitHub copy of the slim 4.35 Progressions package is needed as
-the git dependency (proposed: `mucoucah/oaimath-progressions-slim`; this
-repository proposed as `mucoucah/erdos142-lower-palomar`). That, too, needs
-an explicit OK before it is created.
+This is a dedicated repository, separate from the `open-math-agents`
+contest fork (which is pinned for the 4.33.1 contest checker and contains
+many unrelated files).
 
 ## Local checks
 

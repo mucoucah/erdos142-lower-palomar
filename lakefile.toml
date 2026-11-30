@@ -1,0 +1,29 @@
+name = "Erdos142Lower"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0"
+
+# Git dependency: slim Lean 4.35 port of openai/math Progressions
+# (from openai/math@3344da5, Apache-2.0). LOCAL file:// URL for now; must be
+# replaced by the public GitHub URL (proposed: mucoucah/oaimath-progressions-slim)
+# once Thiago approves repo creation, then run lake update openai_math.
+[[require]]
+name = "openai_math"
+git = "file:///workspace/left-to-solve/oaimath-progressions-4.35"
+rev = "5383909b55549024c663467269cafb7e1514bc20"
+
+[[lean_lib]]
+name = "Bridge"
+globs = ["Bridge.+"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

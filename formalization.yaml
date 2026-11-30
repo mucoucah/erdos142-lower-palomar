@@ -1,0 +1,170 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4 for a LOCAL Palomar snapshot. Not submitted.
+# Authors and maintainers are human; ORCID is recorded here and in the README.
+version: "v0.4"
+
+project:
+  name: "Erdős problem 142, lower variant: r_k(N) = o(N / log N)"
+  description: >-
+    A Lean 4 formalization of the lower variant of Erdős problem 142, as
+    stated in google-deepmind/formal-conjectures: for every integer k > 1,
+    r_k(N) = o_k(N / log N), where r_k(N) is the largest size of a subset
+    of {1, …, N} with no non-trivial k-term arithmetic progression. The
+    compared declaration is Erdos142.erdos_142.variants.lower. The
+    mathematics of the underlying density bound is OpenAI's theorem
+    OAI.Erdos3.manuscriptQuantitativeDensityTheorem in openai/math
+    (Quasipolynomial Bounds for Arithmetic Progressions, Apache-2.0).
+    Our contribution is the formal bridge from that bound to the
+    catalogue statement. This is not a formalization of an asymptotic
+    formula for r_k(N), nor of the variants isTheta or three.
+  authors:
+    - "Thiago Campos"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Thiago Campos"
+  # Extra field (permitted by the formalization.yaml standard). Palomar
+  # requires human name strings in authors/maintainers; ORCID is recorded
+  # here, in acknowledgements, and in the README.
+  identifiers:
+    - name: "Thiago Campos"
+      orcid: "https://orcid.org/0009-0002-7393-953X"
+      role: "author and responsible maintainer"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B25", "11B30", "05D10"]
+
+sources:
+  - title: "Quasipolynomial Bounds for Arithmetic Progressions"
+    authors:
+      - "OpenAI"
+    id: "https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6"
+    type: "article"
+    location: >-
+      lean/OAI/Combinatorics/Progressions, especially
+      Results/Conclusions.lean theorem manuscriptQuantitativeDensityTheorem
+      and Model.lean (QuantitativeDensityBound, extremalNumber, APFree)
+    relationship: "formalizes"
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+    note: >-
+      The mathematics of the quantitative density bound is OpenAI's,
+      used with the main theorem statement unchanged (Lean 4.35 port: module
+      headers and API-compatibility edits listed in the dependency's
+      PORT_CHANGES.md). We do not claim that
+      result as original. The
+      openai/math Lean development is pinned at commit
+      3344da59991ed94f9ba711217b29c1d760badfa6. The formal Lean bound
+      is of the shape r_k(N) ≤ C N exp(-c (log log N)^{1+η}), which
+      implies the little-o statement; it is weaker than Theorem 1.1
+      of the same manuscript (a power of log N).
+
+  - title: "Formal Conjectures, Erdős Problem 142"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/142.lean"
+    type: "formalization"
+    location: "Erdos142.erdos_142.variants.lower, and IsAPOfLength* in FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean"
+    relationship: "other"
+    license: "Apache-2.0"
+    author_endorsement: "n/a"
+    note: >-
+      Statement of record for the compared theorem, together with the
+      definitions of r and IsAPOfLengthFree, vendored into Challenge.lean.
+      The lower-variant type is unchanged on later formal-conjectures main.
+
+related_formalizations:
+  - id: "https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Progressions"
+    relationship: "builds-on"
+    note: "OpenAI Progressions formalization supplying the density bound; main statement unchanged; Lean 4.35 API-compatibility edits listed in PORT_CHANGES.md."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/142.lean"
+    relationship: "other"
+    note: "Catalogue statement for the lower variant; still marked research open in that repository."
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/45962"
+    relationship: "other"
+    note: "Contest-registry submission of the same formalization, with #45973, awaiting maintainer review. Not a Palomar record."
+
+status:
+  scope: >-
+    Only the lower variant Erdos142.erdos_142.variants.lower is claimed:
+    r_k(N) = o_k(N / log N) for every k > 1. The main formal-conjectures
+    request for an asymptotic formula, the isTheta variant, and the
+    r_3 asymptotic variant are not formalized here. The OpenAI Lean bound
+    used in the proof is quasipolynomial in log log N, which is enough
+    for the little-o statement and is weaker than the manuscript's
+    Theorem 1.1.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Erdos142.erdos_142.variants.lower"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies:
+        - statement: "OAI.Erdos3.manuscriptQuantitativeDensityTheorem"
+          source: "Quasipolynomial Bounds for Arithmetic Progressions (openai/math)"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Grok Bot"]
+      framework: "Grok Bot / Cursor agent environment"
+      tool_setup: >-
+        Human-directed formalization: OpenAI's Lean development was used
+        with its main statement unchanged (Lean 4.35 API-compatibility
+        edits); a human-authored bridge connects it to the
+        formal-conjectures statement. AI agents assisted with packaging,
+        Palomar metadata, and the Lean 4.35 port attempt.
+      cost:
+        hardware: "local machines (box and DESKTOP-SMEVJ4K)"
+      prompting_notes: "n/a"
+  notes: >-
+    AI systems are not authors or maintainers. Credit and responsibility
+    remain with Thiago Campos (ORCID https://orcid.org/0009-0002-7393-953X).
+
+fidelity:
+  divergences: >-
+    The compared statement is the formal-conjectures lower variant, not
+    the manuscript's Theorem 1.1 and not an asymptotic formula for
+    r_k(N). The Lean density bound used is the formalized quasipolynomial
+    (log log) bound, which implies the little-o claim. Arithmetic-progression
+    definitions are vendored from formal-conjectures rather than imported
+    as a library, because the Challenge may depend only on Mathlib.
+
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: >-
+    A complete kernel check of this statement on Lean 4.34.1 / Mathlib
+    d13f23b, with only the three standard axioms, was obtained on
+    2026-11-28. The Lean 4.35.0 / Mathlib v4.35.0 port and Palomar
+    Comparator run are in progress and have not yet been recorded as
+    passed. review.status will be updated after that check.
+
+alignment:
+  namespace: "Erdos142"
+  statements:
+    - source: "formal-conjectures FormalConjectures/ErdosProblems/142.lean, theorem erdos_142.variants.lower"
+      lean: "Erdos142.erdos_142.variants.lower"
+      module: "Challenge / Solution"
+      status: "proved"
+      note: >-
+        The Challenge declaration is the catalogue statement, with sorry.
+        The Solution declaration is the same type, proved via the OpenAI
+        bound and the bridge. Status as a Palomar-checked proof is pending
+        the 4.35 Comparator run.
+    - source: "OpenAI, Quasipolynomial Bounds for Arithmetic Progressions, manuscriptQuantitativeDensityTheorem"
+      lean: "OAI.Erdos3.manuscriptQuantitativeDensityTheorem"
+      module: "OAI.Combinatorics.Progressions.Results.Conclusions"
+      status: "proved"
+      note: "From openai/math @ 3344da5; statement unchanged; Lean 4.35 API-compatibility edits."
+
+acknowledgements: >-
+  Author and responsible maintainer: Thiago Campos, ORCID
+  https://orcid.org/0009-0002-7393-953X. The mathematics of the density
+  bound is due to OpenAI (openai/math, Apache-2.0). The catalogue
+  statement and the IsAPOfLength* definitions are due to the Formal
+  Conjectures Authors (google-deepmind/formal-conjectures, Apache-2.0).
+  Thanks to the authors of Lean 4, Mathlib, Lake, and Comparator.

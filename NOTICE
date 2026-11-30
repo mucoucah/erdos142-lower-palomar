@@ -1,0 +1,24 @@
+Erdos142Lower (local Palomar snapshot)
+Copyright 2026 Thiago Campos (ORCID: https://orcid.org/0009-0002-7393-953X)
+
+This snapshot includes:
+- A statement copied from google-deepmind/formal-conjectures
+  (Apache-2.0, Copyright 2025 The Formal Conjectures Authors),
+  FormalConjectures/ErdosProblems/142.lean and the IsAPOfLength*
+  definitions from FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean
+  at commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53.
+- Mathematics from OpenAI's openai/math formalization
+  "Quasipolynomial Bounds for Arithmetic Progressions" (Apache-2.0),
+  pinned at 3344da59991ed94f9ba711217b29c1d760badfa6, used as a separate
+  dependency package. The mathematics and the statement of
+  manuscriptQuantitativeDensityTheorem are unchanged; for Lean 4.35 the
+  files received mechanical `module` headers and API-compatibility edits
+  (mostly in proofs), listed in that package's PORT_CHANGES.md.
+- Bridge lemmas connecting those two statements, written for Thiago
+  Campos's Math Research work, 2026-11-28.
+
+The mathematics of the density bound is OpenAI's. The formal-conjectures
+catalogue statement is the Formal Conjectures Authors'. Our contribution
+is the formal bridge and the Palomar packaging. This is a formalization
+of the lower variant r_k(N) = o(N / log N), not a formalization of a
+full asymptotic formula for r_k(N).
